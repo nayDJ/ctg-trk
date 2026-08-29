@@ -1,0 +1,1242 @@
+PRODUCT REQUIREMENTS DOCUMENT
+Website Layanan Pengaduan dan Informasi Kecamatan Tarakan Tengah
+
+PRD v2.0
+Tanggal: 24 Agustus 2026
+Disusun oleh: Nayaka
+Status: Final (Updated)
+
+
+1. LATAR BELAKANG
+
+Kecamatan Tarakan Tengah membutuhkan media digital yang dapat digunakan
+masyarakat untuk menyampaikan pengaduan, permohonan informasi, dan
+mengakses layanan publik secara mudah, cepat, dan terdokumentasi.
+
+Website layanan pengaduan dirancang sebagai kanal digital resmi yang
+memungkinkan masyarakat menyampaikan pengaduan dan permohonan informasi
+tanpa harus datang langsung ke kantor kecamatan.
+
+Masyarakat tidak diwajibkan membuat akun atau melakukan login.
+Pelapor cukup mengisi data diri dan informasi pengaduan/permohonan.
+
+Setiap pengaduan yang berhasil dikirim akan memperoleh nomor tiket
+dan kode tracking yang dapat digunakan untuk memantau perkembangan.
+
+Admin memiliki dashboard untuk memverifikasi, memproses, memberikan
+respons, memperbarui status, dan mengunggah bukti tindak lanjut.
+
+
+2. TUJUAN PRODUK
+
+1. Menyediakan kanal resmi pengaduan masyarakat Kecamatan Tarakan Tengah.
+2. Mempermudah masyarakat menyampaikan pengaduan secara daring.
+3. Menghilangkan kebutuhan registrasi akun untuk melakukan pengaduan.
+4. Memberikan nomor tiket unik pada setiap pengaduan.
+5. Memungkinkan masyarakat memantau status pengaduannya.
+6. Membantu admin mengelola pengaduan secara terstruktur.
+7. Mendokumentasikan proses dan riwayat tindak lanjut pengaduan.
+8. Meningkatkan transparansi proses penanganan pengaduan.
+9. Menjaga privasi data pribadi pelapor.
+10. Menyediakan dashboard monitoring bagi admin.
+11. Menyediakan layanan permohonan informasi (PPID).
+12. Menyediakan informasi publik (berita, agenda, galeri, layanan).
+13. Menyediakan mekanisme pesan/masukan dari masyarakat.
+
+
+3. ROLE PENGGUNA
+
+Sistem memiliki 3 role:
+
+3.1 USER (Masyarakat/Pelapor)
+
+User adalah masyarakat/pelapor yang menggunakan website layanan
+pengaduan. Tidak perlu memiliki akun.
+
+Hak akses:
+- Melihat website publik.
+- Melihat informasi kecamatan.
+- Melihat berita, agenda, galeri.
+- Melihat layanan.
+- Membuat pengaduan.
+- Mengisi data diri pelapor.
+- Mengunggah bukti pengaduan.
+- Mendapatkan nomor tiket.
+- Mendapatkan kode tracking.
+- Mengecek status pengaduan menggunakan tiket dan kode tracking.
+- Mengirim permohonan informasi.
+- Mengirim pesan melalui form kontak.
+
+User tidak dapat:
+- Melihat seluruh pengaduan.
+- Mengubah status pengaduan.
+- Memberikan respons sebagai admin.
+- Mengakses dashboard admin.
+- Mengakses data pelapor lain.
+
+
+3.2 ADMIN (Petugas)
+
+Admin adalah petugas yang bertanggung jawab mengelola sistem dan
+pengaduan Kecamatan Tarakan Tengah.
+
+Hak akses:
+- Login ke dashboard admin.
+- Melihat seluruh pengaduan.
+- Memverifikasi pengaduan.
+- Mengubah status pengaduan.
+- Memberikan respons.
+- Mengunggah bukti tindak lanjut.
+- Mengelola kategori pengaduan.
+- Mengelola permohonan informasi.
+- Mengelola pesan masuk.
+- Mengelola berita.
+- Mengelola agenda.
+- Mengelola galeri.
+- Mengelola layanan.
+- Mengelola pejabat.
+- Mengelola slider banner.
+- Mengelola kelurahan.
+- Mengelola dokumen PPID.
+- Mengelola profil kecamatan.
+- Melihat dashboard statistik.
+- Melihat audit log.
+
+Admin tidak dapat:
+- Mengelola data users.
+- Menghapus data.
+
+
+3.3 SUPER_ADMIN (Super Admin)
+
+Super Admin adalah admin dengan hak akses penuh.
+
+Hak akses semua hak admin, ditambah:
+- Mengelola data users (CRUD).
+- Menghapus data (hard delete).
+
+
+4. AUTENTIKASI
+
+4.1 USER (Masyarakat)
+
+User tidak menggunakan autentikasi.
+
+Flow:
+
+Website
+    ↓
+Buat Pengaduan / Permohonan Info
+    ↓
+Isi Data Pelapor/Pemohon
+    ↓
+Isi Data Pengaduan/Permohonan
+    ↓
+Submit
+    ↓
+Validasi
+    ↓
+Nomor Tiket + Kode Tracking
+
+
+Tidak terdapat:
+- Registrasi user
+- Login user
+- Password user
+- Dashboard user
+- Reset password user
+
+
+4.2 ADMIN
+
+Admin wajib melakukan login.
+
+Login menggunakan:
+- Email
+- Password
+
+3 role:
+- super_admin: akses penuh + manajemen user + hapus
+- admin: seperti super_admin tapi tidak bisa manajemen user + tidak bisa hapus
+- user (kontributor): hanya konten
+
+Keamanan:
+- Password hashing (bcrypt)
+- Session authentication
+- Authorization (role-based middleware)
+- Rate limiting (5 attempts per minute)
+- Proteksi brute-force
+- Idle timeout (session lifetime 120 menit)
+- Audit log (login, logout, CRUD, status change)
+
+
+5. PENGADUAN MASYARAKAT
+
+5.1 DATA PELAPOR
+
+Field:
+- Nama lengkap
+- Nomor HP
+- Email
+- Alamat
+- Status anonim
+
+
+5.2 DATA PENGADUAN
+
+Field:
+- Kategori
+- Judul pengaduan
+- Deskripsi
+- Lokasi kejadian
+- Foto bukti
+- Status anonim
+
+
+5.3 KATEGORI
+
+Kategori awal:
+- Infrastruktur
+- Kebersihan
+- Keamanan
+- Pelayanan Publik
+- Lingkungan
+- Fasilitas Umum
+- Lainnya
+
+Kategori dapat dikelola oleh Admin.
+
+
+6. PRIVASI PELAPOR
+
+Sistem menyediakan opsi pengaduan anonim.
+
+Jika user memilih anonim:
+- Identitas tidak ditampilkan pada halaman publik.
+- Data tetap disimpan secara internal.
+- Admin tetap dapat melihat data pelapor.
+- Data pribadi tidak ditampilkan pada listing publik.
+
+Data pribadi pelapor tidak boleh ditampilkan secara penuh kepada publik.
+
+
+7. TICKETING SYSTEM
+
+Setiap pengaduan menghasilkan:
+
+Nomor Tiket:
+CTG-XXXXX
+(X = 5 karakter alphanumeric random)
+
+Kode Tracking:
+CTG-XXXXX
+
+Kombinasi nomor tiket dan kode tracking digunakan untuk mengecek
+status pengaduan tanpa login.
+
+Format untuk permohonan informasi: IFM-XXXXX
+
+
+8. STATUS PENGADUAN
+
+8.1 COMPLAINT STATUS
+
+Status yang digunakan:
+
+1. SUBMITTED
+   Pengaduan berhasil diterima sistem.
+
+2. VERIFIED
+   Pengaduan telah diverifikasi admin.
+
+3. PROCESSING
+   Pengaduan sedang ditindaklanjuti.
+
+4. COMPLETED
+   Pengaduan telah selesai ditangani.
+
+5. REJECTED
+   Pengaduan tidak dapat diproses.
+
+
+Flow utama:
+
+SUBMITTED
+    ↓
+VERIFIED
+    ↓
+PROCESSING
+    ↓
+COMPLETED
+
+Flow alternatif:
+
+SUBMITTED
+    ↓
+REJECTED
+
+
+8.2 INFO REQUEST STATUS
+
+Status yang digunakan:
+
+1. SUBMITTED
+   Permohonan berhasil diterima sistem.
+
+2. PROCESSING
+   Permohonan sedang diproses.
+
+3. COMPLETED
+   Permohonan telah selesai ditangani.
+
+4. REJECTED
+   Permohonan tidak dapat diproses.
+
+
+9. RIWAYAT STATUS
+
+Setiap perubahan status harus dicatat.
+
+Data yang disimpan:
+- Status
+- Waktu perubahan
+- Admin yang melakukan perubahan
+- Catatan/respons
+
+
+10. TINDAK LANJUT
+
+Admin dapat:
+
+- Memberikan respons.
+- Mengubah status.
+- Menambahkan catatan.
+- Mengunggah foto tindak lanjut.
+- Mengunggah bukti sebelum/sesudah.
+- Menambahkan content link (URL ke dokumen/website terkait).
+
+Bukti tindak lanjut tersimpan di:
+- complaints/follow-ups/ (untuk pengaduan)
+- info-requests/follow-ups/ (untuk permohonan info)
+
+Maksimum 5 file per tindak lanjut.
+Format: JPG, JPEG, PNG, WEBP, PDF.
+Ukuran maksimum: 5MB per file.
+
+
+11. DASHBOARD ADMIN
+
+Dashboard menampilkan:
+
+- Total pengaduan.
+- Pengaduan baru (harian).
+- Pengaduan diverifikasi.
+- Pengaduan diproses.
+- Pengaduan selesai.
+- Pengaduan ditolak.
+- Pie chart status pengaduan harian.
+- Pengaduan berdasarkan kategori.
+- Grafik pengaduan per bulan.
+- Pengaduan terbaru.
+- Pengaduan yang belum ditindaklanjuti.
+
+Statistik per periode (halaman terpisah):
+- Harian
+- Mingguan
+- Bulanan
+- Tahunan
+
+Cache dashboard menggunakan Redis (TTL 60 detik).
+
+
+12. REDIS
+
+Redis digunakan hanya untuk kebutuhan tertentu.
+
+12.1 CACHE DASHBOARD
+
+Redis digunakan sebagai cache statistik dashboard.
+
+Contoh:
+
+admin.dashboard.statistics
+
+TTL dapat ditentukan, misalnya 60 detik.
+
+MySQL tetap menjadi database utama.
+
+Redis bukan database utama.
+
+
+12.2 RATE LIMITING
+
+Redis digunakan untuk rate limiting pada endpoint sensitif.
+
+Contoh:
+- Login admin
+- Submit pengaduan
+- Cek status pengaduan
+
+Tujuan:
+- Mengurangi spam.
+- Mengurangi brute-force.
+- Mengurangi abuse terhadap endpoint publik.
+
+
+13. WEBSITE PUBLIK
+
+13.1 BERANDA
+
+Berisi:
+- Splash/intro section (gambar + nama kecamatan)
+- Hero/banner slider dengan parallax effect
+- Statistik warga (animated counter: jumlah pengaduan, permohonan info, berita, layanan)
+- CTA pengaduan
+- Pengaduan terbaru (masonry grid)
+- Berita terbaru
+- Informasi layanan
+- Carousel galeri
+
+
+13.2 PROFIL
+
+Berisi:
+- Tentang Kecamatan (accordion gambar per kelurahan)
+- Visi dan Misi
+- Struktur organisasi
+- Daftar kelurahan
+- Sambutan Camat
+- Tupoksi
+- Maklumat pelayanan
+
+
+13.3 INFORMASI
+
+Berisi:
+- Berita
+- Agenda
+- Galeri (carousel + image preview)
+
+
+13.4 LAYANAN
+
+Berisi:
+- Informasi layanan
+- Persyaratan
+- Prosedur
+- Estimasi waktu
+
+
+13.5 PENGADUAN
+
+Berisi:
+- Buat Pengaduan (form tanpa login, camera capture)
+- Cek Status (timeline tracking dengan follow-up files)
+- Halaman Sukses (nomor tiket + kode tracking)
+
+
+13.6 PERMOHONAN INFORMASI
+
+Berisi:
+- Buat Permohonan Informasi (form tanpa login)
+- Cek Status (timeline tracking)
+- Halaman Sukses
+
+
+13.7 PPID
+
+Berisi:
+- Informasi PPID
+- Daftar dokumen PPID
+- Formulir Permohonan Informasi
+
+
+13.8 SP4N-LAPOR
+
+Berisi:
+- Panduan SP4N-LAPOR (timeline)
+- Link ke lapor.go.id
+- FAQ (details/summary)
+- Informasi kontak
+
+
+13.9 KONTAK
+
+Berisi:
+- Alamat kantor
+- Nomor telepon
+- Email
+- Jam pelayanan
+- Peta lokasi
+- Form kirim pesan
+
+
+13.10 KEBIJAKAN PRIVASI
+
+Berisi:
+- Kebijakan privasi data
+- Syarat dan ketentuan
+
+
+14. ADMIN CMS
+
+Menu (role: super_admin + admin):
+
+Dashboard
+├── Statistik
+├── Pengaduan
+├── Permohonan Info
+├── Pesan Masuk
+├── Kategori
+├── Users (super_admin only)
+├── Berita
+├── Agenda
+├── Galeri
+├── Layanan
+├── Pejabat
+├── Slider Banner
+├── Kelurahan
+├── Dokumen PPID
+├── Profil & Pengaturan
+└── Audit Log
+
+Akses per role:
+- Super Admin: semua menu
+- Admin: semua kecuali Users, tidak bisa menghapus
+- User (kontributor): hanya konten (berita, pejabat, galeri, agenda, layanan, slider, kelurahan, dokumen PPID)
+
+
+15. AUDIT LOG
+
+Aktivitas admin yang dicatat:
+
+- Login
+- Logout
+- Create (berita, agenda, galeri, layanan, pejabat, slider, kelurahan, dokumen PPID, users)
+- Update (semua entitas)
+- Delete (hard delete oleh super admin)
+- Perubahan status pengaduan
+- Perubahan status permohonan info
+- Respons pengaduan
+- Upload bukti tindak lanjut
+- Perubahan pengaturan
+- Kirim pesan balasan
+
+Data yang dicatat:
+- User ID
+- Aksi
+- Tipe entitas
+- ID entitas
+- Timestamp
+- IP address
+- User agent
+
+
+16. FUNCTIONAL REQUIREMENTS
+
+FR-01
+User dapat mengakses website tanpa login.
+
+FR-02
+User dapat membuat pengaduan tanpa akun.
+
+FR-03
+User dapat mengisi data pelapor.
+
+FR-04
+User dapat memilih kategori pengaduan.
+
+FR-05
+User dapat mengunggah bukti foto (termasuk dari kamera HP).
+
+FR-06
+Sistem menghasilkan nomor tiket (format: CTG-XXXXX).
+
+FR-07
+Sistem menghasilkan kode tracking.
+
+FR-08
+User dapat mengecek status pengaduan.
+
+FR-09
+User dapat memilih pengaduan anonim.
+
+FR-10
+Admin dapat login.
+
+FR-11
+Admin dapat melihat seluruh pengaduan.
+
+FR-12
+Admin dapat memverifikasi pengaduan.
+
+FR-13
+Admin dapat mengubah status.
+
+FR-14
+Admin dapat memberikan respons.
+
+FR-15
+Admin dapat mengunggah bukti tindak lanjut.
+
+FR-16
+Sistem menyimpan riwayat status.
+
+FR-17
+Admin dapat mengelola kategori.
+
+FR-18
+Admin dapat mengelola berita.
+
+FR-19
+Admin dapat mengelola layanan.
+
+FR-20
+Admin dapat mengelola galeri.
+
+FR-21
+Admin dapat mengelola profil.
+
+FR-22
+Sistem menyediakan dashboard statistik (harian, mingguan, bulanan, tahunan).
+
+FR-23
+Redis digunakan untuk cache dashboard.
+
+FR-24
+Redis digunakan untuk rate limiting.
+
+FR-25
+Sistem menyediakan audit log.
+
+FR-26
+User dapat mengirim permohonan informasi.
+
+FR-27
+User dapat mengecek status permohonan informasi.
+
+FR-28
+User dapat mengirim pesan melalui form kontak.
+
+FR-29
+Admin dapat mengelola permohonan informasi.
+
+FR-30
+Admin dapat mengelola pesan masuk.
+
+FR-31
+Admin dapat mengelola pejabat.
+
+FR-32
+Admin dapat mengelola slider banner.
+
+FR-33
+Admin dapat mengelola kelurahan.
+
+FR-34
+Admin dapat mengelola dokumen PPID.
+
+FR-35
+Super admin dapat mengelola users.
+
+FR-36
+Sistem menyediakan halaman statistik dengan chart.
+
+FR-37
+Sistem menyediakan halaman SP4N-LAPOR.
+
+FR-38
+Sistem menyediakan halaman PPID.
+
+FR-39
+Sistem menyediakan halaman kebijakan privasi.
+
+FR-40
+Sistem menyediakan search instant di admin (client-side).
+
+FR-41
+Sistem menyediakan collapsible sidebar di admin.
+
+FR-42
+Sistem menyediakan page transition animasi.
+
+FR-43
+Sistem menyediakan toast notification.
+
+FR-44
+Super admin dapat menghapus data.
+
+FR-45
+Admin dapat mengunggah bukti tindak lanjut permohonan informasi.
+
+FR-46
+Sistem menampilkan timeline tracking dengan follow-up files.
+
+FR-47
+Sistem menampilkan pie chart status pengaduan harian di dashboard.
+
+FR-48
+Sistem menampilkan statistik warga dengan animated counter.
+
+
+17. NON-FUNCTIONAL REQUIREMENTS
+
+17.1 PERFORMANCE
+
+- Waktu muat halaman < 3 detik.
+- Gambar dikompresi otomatis.
+- Lazy loading gambar.
+- Query database dioptimalkan (eager loading).
+- Dashboard menggunakan Redis cache (TTL 60 detik).
+- Gzip compression diaktifkan.
+
+17.2 SECURITY
+
+- HTTPS (SSL/TLS).
+- Password hashing (bcrypt).
+- CSRF protection (Laravel token).
+- XSS prevention (escaped output).
+- SQL injection prevention (Eloquent/parameterized query).
+- Input validation (server-side + client-side).
+- Authorization (role-based middleware).
+- Rate limiting (login: 5/min, submit: 3/min, cek: 10/min).
+- Upload validation (MIME + extension + size).
+- MIME validation (whitelist).
+- File size limit (5MB umum, 10MB kamera).
+- Secure file storage (public disk, no execution).
+- Audit logging (semua aktivitas admin).
+- Session timeout (120 menit).
+- Secure headers (X-Frame-Options, CSP, etc).
+
+17.3 PRIVACY
+
+- Data pribadi tidak ditampilkan penuh.
+- Opsi anonim.
+- Data pelapor hanya dapat diakses admin.
+- Data pribadi tidak terekspos melalui endpoint publik.
+- Token tracking tidak mengandung data pribadi.
+
+17.4 AVAILABILITY
+
+Target uptime minimal 99%.
+
+17.5 RESPONSIVE
+
+Website mendukung:
+- Desktop (1920px+)
+- Tablet (768px - 1024px)
+- Mobile (320px - 767px)
+
+
+18. ARSITEKTUR SISTEM
+
+Sistem menggunakan Modular Monolith.
+
+Internet
+    ↓
+Apache 2.4
+    ↓
+PHP-FPM
+    ↓
+Laravel 13
+    ├── React 18
+    ├── Inertia.js
+    ├── Tailwind CSS v4
+    ├── shadcn/ui (reui)
+    ├── Base UI
+    ├── Framer Motion
+    └── Recharts
+    ↓
+    ├── MySQL 8
+    └── Redis
+
+
+19. TECH STACK
+
+Backend:
+Laravel 13
+
+Bahasa:
+PHP 8.3
+
+Frontend:
+React 18
+
+SPA Bridge:
+Inertia.js
+
+CSS:
+Tailwind CSS v4
+
+UI Component:
+shadcn/ui (via reui registry) + Base UI
+
+Animation:
+Framer Motion
+
+Chart:
+Recharts
+
+Carousel:
+Embla Carousel + Autoplay
+
+Route:
+Ziggy (Laravel routes in JS)
+
+Database:
+MySQL 8
+
+Cache:
+Redis
+
+Rate Limiting:
+Redis + Laravel Rate Limiter
+
+Web Server:
+Apache 2.4
+
+PHP Runtime:
+PHP-FPM
+
+Storage:
+Laravel Filesystem
+
+Testing:
+Pest 4
+
+Version Control:
+Git + GitHub
+
+Container:
+Tidak menggunakan Docker
+
+Architecture:
+Modular Monolith
+
+
+20. STORAGE
+
+Struktur:
+
+storage/app/public/
+├── cms/
+│   ├── logo-trk.png
+│   ├── foto-kantor.jpg
+│   └── slider/
+├── complaints/
+│   ├── evidence/
+│   └── follow-ups/
+├── info-requests/
+│   └── follow-ups/
+├── news/
+├── galleries/
+└── documents/
+
+
+Jenis file harus dibatasi.
+
+Contoh:
+- JPG
+- JPEG
+- PNG
+- WEBP
+- PDF
+
+Ukuran maksimum file ditentukan pada konfigurasi aplikasi.
+Kamera capture: max 10MB per file.
+
+
+21. STRUKTUR MODUL
+
+Modul utama:
+
+app/Modules/
+├── Complaint/
+│   ├── Http/Controllers/
+│   ├── Enums/ComplaintStatus.php
+│   └── Models/
+├── InfoRequest/
+│   ├── Http/Controllers/
+│   ├── Enums/InfoRequestStatus.php
+│   └── Models/
+├── Cms/
+│   ├── Models/
+│   │   ├── Post (berita)
+│   │   ├── Agenda
+│   │   ├── Gallery
+│   │   ├── Service (layanan)
+│   │   ├── Official (pejabat)
+│   │   ├── Slider (banner)
+│   │   ├── Village (kelurahan)
+│   │   ├── PpidDocument
+│   │   ├── Message (pesan)
+│   │   └── Setting (pengaturan)
+│   └── Enums/
+├── Content/
+│   └── Http/Controllers/ContentController.php
+├── Admin/
+│   └── Http/Controllers/
+├── User/
+│   └── Models/
+└── AuditLog/
+    └── Models/
+
+
+22. USER FLOW
+
+22.1 MEMBUAT PENGADUAN
+
+Beranda
+    ↓
+Buat Pengaduan
+    ↓
+Data Pelapor (nama, HP, email, alamat, anonim)
+    ↓
+Data Pengaduan (kategori, judul, deskripsi, lokasi, foto)
+    ↓
+Upload Bukti (unggah file atau ambil dari kamera)
+    ↓
+Submit
+    ↓
+Validasi
+    ↓
+Generate Ticket (CTG-XXXXX)
+    ↓
+Generate Tracking Code (CTG-XXXXX)
+    ↓
+Halaman Sukses (tampilkan tiket + tracking)
+
+
+22.2 CEK STATUS PENGADUAN
+
+Cek Status
+    ↓
+Nomor Tiket + Kode Tracking
+    ↓
+Validasi
+    ↓
+Detail Pengaduan
+    ↓
+Timeline Status (4 steps)
+    ↓
+Respons Admin
+    ↓
+Bukti Tindak Lanjut (follow-up files)
+
+
+22.3 MEMBUAT PERMOHONAN INFORMASI
+
+Beranda
+    ↓
+Permohonan Info
+    ↓
+Data Pemohon (nama, HP, email, alamat)
+    ↓
+Data Permohonan (judul, deskripsi, informasi yang diminta)
+    ↓
+Submit
+    ↓
+Validasi
+    ↓
+Generate Ticket (IFM-XXXXX)
+    ↓
+Halaman Sukses
+
+
+22.4 ADMIN
+
+Admin Login
+    ↓
+Dashboard (pie chart, statistik)
+    ↓
+Pengaduan / Permohonan Info
+    ↓
+Detail
+    ↓
+Verifikasi / Proses
+    ↓
+Respons + Upload Bukti
+    ↓
+Selesai
+
+
+23. KPI
+
+Pengaduan berhasil diterima:
+≥ 99%
+
+Pengaduan diverifikasi:
+≤ 3 hari kerja
+
+Pengaduan ditindaklanjuti:
+≥ 90% dalam 7 hari kerja
+
+Website uptime:
+≥ 99%
+
+Waktu muat halaman:
+< 3 detik
+
+Kelengkapan data pengaduan:
+≥ 95%
+
+Data pribadi terekspos publik:
+0 kasus
+
+Response time admin:
+≤ 2×24 jam
+
+Tingkat kepuasan masyarakat:
+≥ 80%
+
+
+24. PRIORITAS PENGEMBANGAN
+
+MUST HAVE (SUDAH SELESAI)
+
+- Website publik
+- Form pengaduan tanpa login
+- Data pelapor
+- Kategori pengaduan
+- Upload bukti (termasuk camera capture)
+- Nomor tiket (CTG-XXXXX)
+- Kode tracking
+- Cek status (timeline tracking)
+- Login admin (3 role: super_admin, admin, user)
+- Dashboard admin (pie chart, statistik)
+- Manajemen pengaduan
+- Status pengaduan
+- Respons admin
+- Bukti tindak lanjut
+- Rate limiting
+- Validasi keamanan
+- Privasi data
+
+
+SHOULD HAVE (SUDAH SELESAI)
+
+- Pengaduan anonim
+- Audit log
+- Berita
+- Agenda
+- Galeri (carousel)
+- Layanan
+- Profil kecamatan
+- Redis dashboard caching
+- Permohonan informasi
+- Pesan masuk
+- Manajemen users
+- Statistik page (4 charts + tabel)
+- Search instant admin
+- Collapsible sidebar
+- Page transition animasi
+- Toast notification
+- Breadcrumb + tombol kembali
+- Logout confirmation dialog
+- Halaman SP4N-LAPOR
+- Halaman PPID
+- Halaman kebijakan privasi
+
+
+COULD HAVE (TERTUNDA)
+
+- Notifikasi email
+- Notifikasi WhatsApp
+- Export laporan PDF/Excel
+- SLA monitoring
+- Dark mode
+
+
+WON'T HAVE — VERSI 1.0
+
+- Aplikasi mobile native
+- Pembayaran online
+- Integrasi administrasi kependudukan
+- Multi-kecamatan
+- Multi-tenant
+- AI chatbot
+
+
+25. RISIKO DAN MITIGASI
+
+Spam pengaduan:
+Rate limiting + validasi + honeypot field.
+
+Brute-force login:
+Rate limiting (5 attempts/minute) + account lockout + audit log.
+
+Kebocoran data pelapor:
+Authorization + masking + opsi anonim + role-based access.
+
+Upload file berbahaya:
+MIME validation + extension whitelist + size limit (5MB umum, 10MB kamera).
+
+Database overload:
+Indexing + query optimization + Redis cache (TTL 60 detik).
+
+Penyalahgunaan form:
+Rate limiting + validasi server-side.
+
+Kehilangan data:
+Backup database berkala.
+
+Admin account compromised:
+Password hashing (bcrypt) + rate limiting + audit log + role-based access.
+
+Redis gagal:
+MySQL tetap menjadi source of truth, fallback ke query langsung.
+
+File storage penuh:
+Pembatasan ukuran + monitoring storage + cleanup orphans.
+
+Akses tidak sah:
+Role-based middleware + authorization check di setiap controller.
+
+
+26. SITEMAP
+
+Beranda
+├── Profil
+│   ├── Tentang Kecamatan
+│   ├── Visi & Misi
+│   ├── Struktur Organisasi
+│   └── Kelurahan
+│
+├── Layanan
+│   └── Informasi Layanan
+│
+├── Informasi
+│   ├── Berita
+│   ├── Agenda
+│   └── Galeri
+│
+├── PPID
+│   ├── Informasi PPID
+│   └── Formulir Permohonan
+│
+├── Pengaduan
+│   ├── Buat Pengaduan
+│   └── Cek Status
+│
+├── Permohonan Info
+│   ├── Buat Permohonan
+│   └── Cek Status
+│
+├── SP4N-LAPOR
+│
+├── Kontak
+│
+└── Kebijakan Privasi
+
+
+ADMIN (login required)
+
+/admin
+├── dashboard
+├── statistik
+├── complaints
+├── permohonan-info
+├── pesan
+├── categories
+├── users (super_admin only)
+├── berita
+├── agendas
+├── galleries
+├── layanan
+├── pejabat
+├── slider
+├── kelurahan
+├── dokumen-ppid
+├── profil
+├── settings
+└── audit-logs
+
+
+27. KEPUTUSAN ARSITEKTUR YANG DIKUNCI
+
+Role:
+Super Admin + Admin + User (Masyarakat)
+
+Pengaduan:
+Tanpa login, isi data pelapor, ticket + tracking code.
+
+Permohonan Informasi:
+Tanpa login, isi data pemohon, ticket + tracking code.
+
+Admin:
+Wajib login, 3 level role (super_admin, admin, user/kontributor).
+
+Backend:
+Laravel 13
+
+Frontend:
+React 18 + Inertia.js + Tailwind v4
+
+UI:
+shadcn/ui (reui registry) + Base UI
+
+Database:
+MySQL 8
+
+Redis:
+Dashboard Cache + Rate Limiting
+
+Server:
+Apache 2.4 + PHP-FPM
+
+Deployment:
+Linux, tanpa Docker
+
+Architecture:
+Modular Monolith
+
+Website:
+Khusus Kecamatan Tarakan Tengah.
+
+
+28. CATATAN IMPLEMENTASI
+
+Sistem dirancang khusus untuk satu kecamatan, yaitu Kecamatan Tarakan
+Tengah. Karena itu, versi 1.0 tidak membutuhkan arsitektur multi-tenant
+atau multi-kecamatan.
+
+Redis hanya digunakan untuk kebutuhan yang memang memberikan manfaat
+langsung, yaitu cache dashboard dan rate limiting.
+
+MySQL tetap menjadi sumber data utama.
+
+User tidak perlu login untuk membuat pengaduan. Identitas pelapor
+dikumpulkan melalui form pengaduan dan pengaduan dilacak menggunakan
+nomor tiket serta kode tracking.
+
+Prioritas keamanan utama adalah perlindungan data pelapor, pencegahan
+spam, keamanan upload file, rate limiting, validasi input, dan keamanan
+akun admin.
+
+Sistem memiliki 3 level role:
+- Super Admin: akses penuh + manajemen user + hapus data
+- Admin: seperti super admin tapi tidak bisa manajemen user + tidak bisa hapus
+- User (kontributor): hanya konten (berita, pejabat, galeri, agenda, layanan, slider, kelurahan, dokumen PPID)
+
+Fitur yang sudah diimplementasikan:
+- Pengaduan masyarakat (form tanpa login, camera capture, tracking)
+- Permohonan informasi (form tanpa login, tracking)
+- Dashboard admin (pie chart, statistik per periode)
+- Manajemen konten (berita, agenda, galeri, layanan, pejabat, slider, kelurahan, dokumen PPID)
+- Pesan masuk (form kontak + inbox admin)
+- Search instant admin (client-side filter)
+- Collapsible sidebar admin
+- Page transition animasi (Framer Motion)
+- Toast notification
+- Breadcrumb + tombol kembali
+- Login dengan 3 role + audit log
+- Logout confirmation dialog
+- Timeline tracking dengan follow-up files
+- Statistik warga dengan animated counter
+- Image accordion untuk kelurahan
+- Masonry grid untuk pengaduan selesai
+- Carousel galeri dengan auto-play
+- Halaman PPID
+- Halaman SP4N-LAPOR
+- Halaman kebijakan privasi
+- Halaman statistik (4 charts + tabel + pagination)

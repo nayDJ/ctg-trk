@@ -1,0 +1,1404 @@
+# DESIGN SYSTEM
+# Website Layanan Pengaduan Kecamatan Tarakan Tengah
+
+Version: 1.0
+Date: 18 August 2026
+Status: Draft
+Design Direction: Modern Public Service
+Target: Desktop + Mobile
+Design Principle: Clear, Calm, Useful
+
+---
+
+# 1. DESIGN PHILOSOPHY
+
+Website ini adalah website layanan publik, bukan landing page startup.
+
+Tujuan utama desain:
+
+1. Membuat masyarakat langsung memahami fungsi website.
+2. Mempermudah masyarakat membuat pengaduan.
+3. Membuat proses pengaduan terasa aman dan terpercaya.
+4. Memudahkan masyarakat mengecek status pengaduan.
+5. Membuat informasi kecamatan mudah ditemukan.
+6. Membuat admin dapat bekerja dengan cepat tanpa UI yang berlebihan.
+
+Desain harus terasa:
+
+- Modern
+- Profesional
+- Human
+- Institusional
+- Terpercaya
+- Ringan
+- Informatif
+- Tidak kaku
+- Tidak membosankan
+
+Desain harus menghindari:
+
+- AI-generated aesthetic
+- Excessive gradients
+- Glassmorphism berlebihan
+- Floating blobs
+- Neon colors
+- Excessive rounded cards
+- Dashboard penuh kartu statistik
+- Animasi yang tidak memiliki fungsi
+- Typography terlalu eksperimental
+- Stock illustration generik
+- Ikon dekoratif yang tidak memiliki fungsi
+- Copywriting ala startup
+- Hero section yang terlalu tinggi
+- Empty space berlebihan
+
+
+# 2. CORE DESIGN PRINCIPLES
+
+## 2.1 Clarity Over Decoration
+
+Setiap elemen harus memiliki fungsi.
+
+Jika sebuah elemen tidak membantu:
+
+- membaca informasi
+- melakukan tindakan
+- memahami konteks
+- melakukan navigasi
+
+maka elemen tersebut tidak perlu ditampilkan.
+
+---
+
+## 2.2 Action First
+
+Fungsi utama website adalah layanan pengaduan.
+
+CTA utama harus selalu mudah ditemukan:
+
+> Buat Pengaduan
+
+CTA sekunder:
+
+> Cek Status Pengaduan
+
+Kedua aksi tersebut harus lebih mudah ditemukan dibandingkan
+informasi sekunder seperti berita atau galeri.
+
+---
+
+## 2.3 Government, But Not Old-Fashioned
+
+Website tetap harus terlihat sebagai website pemerintah.
+
+Namun tidak menggunakan gaya:
+
+- terlalu formal
+- terlalu banyak border
+- tabel berlebihan
+- warna mencolok
+- layout seperti website tahun 2012
+
+Visual harus memadukan:
+
+Government credibility
++
+Modern digital service
+
+
+## 2.4 Content First
+
+Konten harus menjadi fokus.
+
+Jangan membuat layout yang terlihat keren tetapi membuat user
+harus mencari informasi.
+
+Prioritas visual:
+
+1. Judul
+2. Informasi penting
+3. CTA
+4. Status
+5. Detail
+6. Informasi tambahan
+
+
+# 3. VISUAL DIRECTION
+
+## 3.1 Overall Style
+
+Style:
+
+"Modern Civic Utility"
+
+Karakter visual:
+
+- Clean
+- Editorial
+- Structured
+- Slightly warm
+- Functional
+- Human
+
+Bukan:
+
+"AI SaaS Dashboard"
+
+---
+
+# 4. COLOR SYSTEM
+
+Gunakan warna dasar yang terinspirasi dari identitas pemerintahan
+dan lingkungan pesisir Tarakan.
+
+## Primary
+
+Primary:
+
+#0F5C5E
+
+Digunakan untuk:
+
+- Primary button
+- Link penting
+- Active navigation
+- Highlight
+- Focus state
+
+---
+
+## Primary Dark
+
+#0B3F40
+
+Digunakan untuk:
+
+- Header tertentu
+- Footer
+- Dark section
+- Heading pada dark background
+
+---
+
+## Primary Light
+
+#E7F3F2
+
+Digunakan untuk:
+
+- Background informasi
+- Highlight
+- Badge
+- Section background
+
+---
+
+## Neutral
+
+Background:
+
+#FAFAF8
+
+Surface:
+
+#FFFFFF
+
+Text:
+
+#1C2424
+
+Secondary Text:
+
+#667171
+
+Muted:
+
+#8A9595
+
+Border:
+
+#E2E6E5
+
+---
+
+## Status Colors
+
+Success:
+
+#287A4B
+
+Background:
+
+#EAF6EE
+
+
+Warning:
+
+#A66A00
+
+Background:
+
+#FFF4D8
+
+
+Danger:
+
+#B43B3B
+
+Background:
+
+#FBECEC
+
+
+Info:
+
+#2E6F9E
+
+Background:
+
+#EAF3FA
+
+
+# 5. COLOR USAGE RULE
+
+Jangan menggunakan semua warna sekaligus.
+
+Default interface:
+
+Background:
+#FAFAF8
+
+Surface:
+#FFFFFF
+
+Text:
+#1C2424
+
+Primary:
+#0F5C5E
+
+Border:
+#E2E6E5
+
+Status colors hanya digunakan untuk menunjukkan status.
+
+Jangan menggunakan gradient sebagai elemen utama.
+
+
+# 6. TYPOGRAPHY
+
+## Primary Font
+
+Gunakan:
+
+Inter
+
+Fallback:
+
+system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
+
+Inter dipilih karena:
+
+- mudah dibaca
+- tersedia luas
+- cocok untuk UI
+- memiliki hierarchy yang jelas
+- tidak terlihat terlalu dekoratif
+
+
+## Heading
+
+H1:
+
+48px
+Line Height: 1.1
+Weight: 700
+
+H2:
+
+36px
+Line Height: 1.2
+Weight: 700
+
+H3:
+
+24px
+Line Height: 1.25
+Weight: 650
+
+H4:
+
+18px
+Line Height: 1.3
+Weight: 600
+
+
+## Body
+
+Desktop:
+
+16px
+
+Line Height:
+
+1.6
+
+
+Mobile:
+
+15px
+
+Line Height:
+
+1.6
+
+
+## Small Text
+
+13px - 14px
+
+Digunakan untuk:
+
+- Metadata
+- Timestamp
+- Helper text
+- Caption
+
+
+# 7. SPACING SYSTEM
+
+Gunakan spacing berbasis 4px.
+
+4
+8
+12
+16
+20
+24
+32
+40
+48
+64
+80
+96
+
+Default content spacing:
+
+Desktop:
+24px - 48px
+
+Mobile:
+16px - 24px
+
+
+# 8. BORDER RADIUS
+
+Gunakan radius secara moderat.
+
+Small:
+
+6px
+
+Medium:
+
+10px
+
+Large:
+
+14px
+
+Button:
+
+8px
+
+Card:
+
+12px
+
+Jangan menggunakan:
+
+24px
+32px
+999px
+
+untuk hampir semua elemen.
+
+Pill hanya digunakan untuk status atau kategori.
+
+
+# 9. SHADOW
+
+Gunakan shadow sangat ringan.
+
+Default:
+
+0 2px 8px rgba(0, 0, 0, 0.04)
+
+Hover:
+
+0 6px 20px rgba(0, 0, 0, 0.07)
+
+Sebisa mungkin gunakan border daripada shadow berat.
+
+
+# 10. LAYOUT
+
+## Max Width
+
+Desktop:
+
+1200px
+
+Wide:
+
+1280px
+
+Mobile:
+
+100%
+
+
+## Grid
+
+Desktop:
+
+12-column grid
+
+Tablet:
+
+8-column
+
+Mobile:
+
+4-column
+
+
+# 11. NAVIGATION
+
+Header harus sederhana.
+
+Desktop:
+
+Logo | Profil | Layanan | Informasi | Pengaduan | Kontak | [Buat Pengaduan]
+
+Navigation tidak boleh memiliki terlalu banyak item.
+
+Primary CTA:
+
+Buat Pengaduan
+
+CTA menggunakan warna primary.
+
+
+## Mobile
+
+Gunakan hamburger navigation.
+
+Primary CTA tetap mudah ditemukan.
+
+Menu:
+
+- Beranda
+- Profil
+- Layanan
+- Informasi
+- Pengaduan
+- Kontak
+
+
+# 12. HEADER
+
+Header:
+
+Height:
+
+72px - 80px
+
+Background:
+
+#FFFFFF
+
+Bottom border:
+
+1px solid #E2E6E5
+
+Logo:
+
+- Logo pemerintah/kecamatan
+- Nama Kecamatan
+- Kota Tarakan
+
+Jangan menggunakan logo terlalu besar.
+
+Header harus terasa seperti sistem pemerintahan modern,
+bukan website perusahaan teknologi.
+
+
+# 13. HOMEPAGE
+
+Homepage tidak menggunakan hero fullscreen.
+
+Gunakan hero dengan tinggi sekitar:
+
+420px - 520px
+
+
+## Hero Structure
+
+Eyebrow:
+
+LAYANAN PUBLIK KECAMATAN TARAKAN TENGAH
+
+Headline:
+
+"Sampaikan Pengaduan,
+Pantau Tindak Lanjutnya."
+
+Description:
+
+"Laporkan permasalahan di lingkungan Kecamatan Tarakan Tengah
+secara mudah dan pantau proses penanganannya menggunakan nomor tiket."
+
+CTA:
+
+[Buat Pengaduan]
+
+[Cek Status]
+
+
+## Hero Visual
+
+Jangan menggunakan:
+
+- 3D illustration
+- AI-generated government building
+- abstract blobs
+- floating glass cards
+
+Gunakan salah satu:
+
+1. Foto lingkungan Tarakan Tengah
+2. Foto pelayanan masyarakat
+3. Foto kantor kecamatan
+4. Foto aktivitas pelayanan
+
+Foto harus terasa lokal dan relevan.
+
+
+# 14. QUICK ACTION
+
+Setelah hero:
+
+Buat Pengaduan
+Cek Status
+Informasi Layanan
+
+Gunakan layout horizontal pada desktop.
+
+Mobile:
+
+Stack vertical.
+
+
+# 15. HOW IT WORKS
+
+Section:
+
+"Bagaimana Pengaduan Diproses?"
+
+Tampilkan 4 langkah.
+
+01
+Kirim Pengaduan
+
+02
+Diverifikasi
+
+03
+Ditindaklanjuti
+
+04
+Selesai
+
+Gunakan numbering besar.
+
+Tidak perlu icon besar.
+
+
+# 16. STATUS TRACKING
+
+Status tracking adalah fitur penting.
+
+UI:
+
+Nomor Tiket
+[________________]
+
+Kode Tracking
+[________________]
+
+[ Cek Status ]
+
+Tambahkan helper:
+
+"Gunakan nomor tiket dan kode tracking yang diberikan
+setelah pengaduan berhasil dikirim."
+
+
+# 17. STATUS PAGE
+
+Detail pengaduan harus memiliki hierarchy jelas.
+
+Header:
+
+TT-20260818-7F4K9X
+
+Status:
+
+SEDANG DIPROSES
+
+
+Timeline:
+
+✓ Pengaduan diterima
+18 Agustus 2026
+
+✓ Diverifikasi
+18 Agustus 2026
+
+● Sedang diproses
+19 Agustus 2026
+
+○ Selesai
+
+
+Informasi:
+
+Kategori
+Lokasi
+Tanggal laporan
+Deskripsi
+
+
+# 18. COMPLAINT FORM
+
+Form harus dibagi menjadi beberapa section.
+
+## Section 1
+
+Data Pelapor
+
+- Nama Lengkap
+- Nomor HP
+- Email
+- Alamat
+
+Checkbox:
+
+[ ] Kirim sebagai anonim
+
+
+## Section 2
+
+Informasi Pengaduan
+
+- Kategori
+- Judul
+- Deskripsi
+- Lokasi
+
+
+## Section 3
+
+Bukti
+
+Upload:
+
+[ + Tambahkan Foto ]
+
+Helper:
+
+"Format JPG, PNG, atau WEBP. Maksimal 5 MB."
+
+
+## Submit
+
+[ Kirim Pengaduan ]
+
+
+# 19. FORM UX
+
+Jangan menggunakan placeholder sebagai label.
+
+Bad:
+
+[Masukkan nama...]
+
+Good:
+
+Nama Lengkap *
+[________________]
+
+Label harus tetap terlihat ketika field terisi.
+
+
+## Validation
+
+Error harus muncul dekat dengan field.
+
+Contoh:
+
+Nomor HP *
+[0812...]
+
+⚠ Nomor HP tidak valid.
+
+
+Jangan menggunakan popup untuk setiap error.
+
+
+# 20. SUCCESS PAGE
+
+Setelah pengaduan berhasil:
+
+Icon sederhana.
+
+Heading:
+
+"Pengaduan Berhasil Dikirim"
+
+Text:
+
+"Pengaduan Anda telah diterima oleh sistem."
+
+Ticket:
+
+TT-20260818-7F4K9X
+
+Tracking Code:
+
+A8K2P9
+
+CTA:
+
+[ Cek Status ]
+
+Secondary:
+
+[ Simpan Nomor Tiket ]
+
+
+Tambahkan warning:
+
+"Simpan nomor tiket dan kode tracking.
+Kode tersebut diperlukan untuk melihat perkembangan pengaduan."
+
+
+# 21. NEWS
+
+News tidak boleh mendominasi homepage.
+
+Gunakan:
+
+1 featured article
++
+3 secondary articles
+
+
+Card:
+
+Image
+Category
+Title
+Date
+
+
+Hindari semua artikel dibuat sebagai card besar
+dengan shadow.
+
+
+# 22. INFORMATION CARD
+
+Gunakan card hanya ketika informasi memang perlu
+dikelompokkan.
+
+Card yang diperbolehkan:
+
+- Layanan
+- Berita
+- Statistik
+- Status
+- Kontak
+
+Jangan membuat:
+
+"Card untuk card."
+
+
+# 23. SERVICE PAGE
+
+Gunakan layout editorial.
+
+Judul:
+
+Layanan Kecamatan
+
+List:
+
+Nama layanan
+Deskripsi singkat
+Persyaratan
+Estimasi waktu
+
+CTA:
+
+Lihat Detail
+
+
+# 24. PROFILE PAGE
+
+Profil menggunakan layout dokumentasi.
+
+Sidebar:
+
+Tentang Kecamatan
+Visi & Misi
+Struktur Organisasi
+Kelurahan
+Tupoksi
+Maklumat Pelayanan
+
+Content area:
+
+Heading
+Content
+Image jika diperlukan
+
+
+# 25. GALLERY
+
+Gunakan masonry/grid sederhana.
+
+Desktop:
+
+4 columns
+
+Tablet:
+
+3 columns
+
+Mobile:
+
+2 columns
+
+
+Hover hanya memberikan:
+
+View image
+
+Tidak perlu animasi zoom berlebihan.
+
+
+# 26. FOOTER
+
+Footer harus informatif.
+
+Column 1:
+
+Logo
+Nama Kecamatan
+Alamat
+
+
+Column 2:
+
+Navigasi
+
+Column 3:
+
+Layanan
+
+Column 4:
+
+Kontak
+
+
+Bottom:
+
+© 2026 Kecamatan Tarakan Tengah
+Kota Tarakan
+
+
+# 27. ADMIN DESIGN
+
+Admin tidak menggunakan desain yang sama persis dengan
+website publik.
+
+Gunakan:
+
+Sidebar
++
+Topbar
++
+Content
+
+
+Sidebar:
+
+Dashboard
+Pengaduan
+Kategori
+Berita
+Agenda
+Galeri
+Layanan
+Profil
+Users
+Audit Log
+Pengaturan
+
+
+# 28. ADMIN DASHBOARD
+
+Dashboard jangan berisi 15 kartu statistik.
+
+Gunakan maksimal 4 KPI utama.
+
+Total Pengaduan
+Pengaduan Baru
+Sedang Diproses
+Selesai
+
+
+Setelah itu:
+
+Pengaduan Terbaru
+
+dan
+
+Grafik Pengaduan
+
+
+# 29. ADMIN TABLE
+
+Table harus menjadi komponen utama admin.
+
+Columns:
+
+Ticket
+Pelapor
+Kategori
+Status
+Tanggal
+Action
+
+
+Gunakan:
+
+- Pagination
+- Search
+- Filter
+- Sort
+
+
+Status menggunakan badge.
+
+
+# 30. ADMIN COMPLAINT DETAIL
+
+Layout:
+
+Header
+├── Ticket ID
+├── Status
+└── Action
+
+Content:
+
+Informasi Pelapor
+
+Informasi Pengaduan
+
+Bukti Pengaduan
+
+Timeline
+
+Respons Admin
+
+Bukti Tindak Lanjut
+
+
+Action:
+
+[Verifikasi]
+[Proses]
+[Selesaikan]
+[Tolak]
+
+
+# 31. STATUS BADGE
+
+SUBMITTED:
+
+background neutral
+
+VERIFIED:
+
+info
+
+PROCESSING:
+
+warning
+
+COMPLETED:
+
+success
+
+REJECTED:
+
+danger
+
+
+Status harus selalu memiliki:
+
+- warna
+- text
+- bentuk badge
+
+Jangan hanya mengandalkan warna.
+
+
+# 32. ICON SYSTEM
+
+Gunakan:
+
+Lucide Icons
+
+Style:
+
+Outline
+
+Icon size:
+
+16px
+20px
+24px
+
+Jangan menggunakan icon dengan style berbeda-beda.
+
+
+# 33. BUTTON SYSTEM
+
+Primary:
+
+Background:
+#0F5C5E
+
+Text:
+White
+
+
+Secondary:
+
+Background:
+White
+
+Border:
+#D8DEDD
+
+
+Danger:
+
+Background:
+#B43B3B
+
+Text:
+White
+
+
+Button height:
+
+40px - 44px
+
+
+Button text harus jelas.
+
+Good:
+
+"Buat Pengaduan"
+
+"Verifikasi Pengaduan"
+
+"Simpan Perubahan"
+
+Bad:
+
+"Submit"
+
+"Go"
+
+"Continue"
+
+
+# 34. LOADING STATE
+
+Gunakan skeleton loading untuk:
+
+- News
+- Dashboard
+- Table
+- Complaint detail
+
+
+Jangan menggunakan spinner fullscreen kecuali
+proses benar-benar membutuhkan waktu.
+
+
+# 35. EMPTY STATE
+
+Contoh:
+
+"Belum ada pengaduan"
+
+"Belum ada berita"
+
+"Belum ada data."
+
+
+Tambahkan penjelasan singkat jika diperlukan.
+
+Jangan menggunakan ilustrasi random.
+
+
+# 36. ERROR STATE
+
+Error page harus sederhana.
+
+404:
+
+"Halaman tidak ditemukan."
+
+500:
+
+"Terjadi kesalahan pada server."
+
+CTA:
+
+[Kembali ke Beranda]
+
+
+# 37. ACCESSIBILITY
+
+Minimum:
+
+WCAG AA.
+
+Requirements:
+
+- Contrast ratio cukup.
+- Semua form memiliki label.
+- Keyboard navigation.
+- Focus state terlihat.
+- Alt text pada gambar.
+- Button dapat dibaca screen reader.
+- Error tidak hanya menggunakan warna.
+- Heading hierarchy benar.
+
+
+# 38. RESPONSIVE DESIGN
+
+## Mobile
+
+Prioritas:
+
+1. Buat Pengaduan
+2. Cek Status
+3. Navigasi
+4. Informasi
+
+
+Form:
+
+Single column.
+
+Button:
+
+Full width jika diperlukan.
+
+
+## Tablet
+
+Gunakan:
+
+2-column layout jika sesuai.
+
+
+## Desktop
+
+Gunakan:
+
+12-column grid.
+
+
+# 39. MOTION
+
+Motion harus subtle.
+
+Duration:
+
+150ms - 250ms
+
+Gunakan untuk:
+
+- Hover
+- Dropdown
+- Modal
+- Sidebar
+- Button state
+
+Jangan menggunakan:
+
+- Parallax berlebihan
+- Infinite animation
+- Floating objects
+- Text animation
+- Scroll hijacking
+
+
+# 40. MICROINTERACTION
+
+Button:
+
+Hover → sedikit perubahan brightness.
+
+Input:
+
+Focus → border primary.
+
+Success:
+
+Subtle confirmation animation.
+
+Status:
+
+Transition sederhana.
+
+
+# 41. IMAGE DIRECTION
+
+Gunakan foto asli jika tersedia.
+
+Prioritas:
+
+1. Kecamatan Tarakan Tengah
+2. Pelayanan masyarakat
+3. Lingkungan masyarakat
+4. Infrastruktur
+5. Aktivitas kecamatan
+
+Hindari stock photo generik seperti:
+
+"Asian government employee smiling at laptop."
+
+Karena internet sudah cukup banyak menderita akibat foto stock
+semacam itu.
+
+
+# 42. CONTENT STYLE
+
+Bahasa harus:
+
+- Bahasa Indonesia
+- Jelas
+- Pendek
+- Langsung
+- Tidak terlalu birokratis
+
+Hindari:
+
+"Silakan melakukan pengisian terhadap formulir pengaduan
+sebagaimana telah disediakan..."
+
+Gunakan:
+
+"Isi formulir pengaduan di bawah."
+
+
+# 43. TRUST SIGNAL
+
+Website harus memberikan rasa aman.
+
+Tampilkan:
+
+- Nama resmi kecamatan
+- Alamat
+- Nomor kontak
+- Email resmi
+- Informasi pelayanan
+- Status pengaduan
+- Privacy notice
+
+
+# 44. PRIVACY NOTICE
+
+Pada form pengaduan:
+
+"Data yang Anda kirim digunakan untuk memproses pengaduan
+dan tidak ditampilkan kepada publik."
+
+Jika anonim:
+
+"Identitas Anda tetap tersimpan secara internal dan tidak
+ditampilkan pada halaman publik."
+
+
+# 45. ANTI AI-SLOP RULES
+
+Rule yang wajib dipatuhi:
+
+1. Tidak menggunakan gradient sebagai background utama.
+2. Tidak menggunakan glassmorphism.
+3. Tidak menggunakan blob decoration.
+4. Tidak menggunakan 3D illustration generik.
+5. Tidak menggunakan terlalu banyak card.
+6. Tidak menggunakan shadow berat.
+7. Tidak menggunakan rounded corner pada semua elemen.
+8. Tidak menggunakan warna neon.
+9. Tidak menggunakan typography eksperimental.
+10. Tidak menggunakan animasi dekoratif.
+11. Tidak menggunakan stock illustration generik.
+12. Tidak menggunakan copywriting startup.
+13. Tidak menggunakan dashboard dengan terlalu banyak KPI cards.
+14. Tidak menggunakan icon sebagai dekorasi kosong.
+15. Tidak menggunakan whitespace berlebihan hanya untuk terlihat premium.
+
+
+# 46. DESIGN TOKEN
+
+```css
+:root {
+  --color-primary: #0F5C5E;
+  --color-primary-dark: #0B3F40;
+  --color-primary-light: #E7F3F2;
+
+  --color-background: #FAFAF8;
+  --color-surface: #FFFFFF;
+
+  --color-text: #1C2424;
+  --color-text-secondary: #667171;
+  --color-text-muted: #8A9595;
+
+  --color-border: #E2E6E5;
+
+  --color-success: #287A4B;
+  --color-warning: #A66A00;
+  --color-danger: #B43B3B;
+  --color-info: #2E6F9E;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.07);
+}

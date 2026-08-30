@@ -38,6 +38,8 @@ class DatabaseSeeder extends Seeder
             Category::updateOrCreate(['name' => $name], ['slug' => Str::slug($name)]);
         }
 
+        $this->call(MenuSeeder::class);
+
         $this->seedSettings();
         $this->seedServices();
         $this->seedPosts($admin);

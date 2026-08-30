@@ -1,6 +1,7 @@
 <?php
 
 use App\Modules\Admin\Http\Controllers\AgendaAdminController;
+use App\Modules\Admin\Http\Controllers\MenuAdminController;
 use App\Modules\Admin\Http\Controllers\AuditLogController;
 use App\Modules\Admin\Http\Controllers\CategoryController;
 use App\Modules\Admin\Http\Controllers\ComplaintAdminController;
@@ -113,6 +114,16 @@ Route::prefix('admin')->middleware(['auth'])->group(function () {
         Route::put('/users/{user}', [UserAdminController::class, 'update'])->name('admin.users.update');
         Route::post('/users/{user}/update', [UserAdminController::class, 'update']);
         Route::delete('/users/{user}', [UserAdminController::class, 'destroy'])->name('admin.users.destroy');
+    });
+
+    // Menu management — super_admin only
+    Route::middleware('super-admin')->group(function () {
+        Route::get('/menus', [MenuAdminController::class, 'index'])->name('admin.menus.index');
+        Route::post('/menus', [MenuAdminController::class, 'store'])->name('admin.menus.store');
+        Route::post('/menus/{id}/update', [MenuAdminController::class, 'update'])->name('admin.menus.update');
+        Route::post('/menus/{id}/toggle', [MenuAdminController::class, 'toggle'])->name('admin.menus.toggle');
+        Route::post('/menus/{id}/destroy', [MenuAdminController::class, 'destroy'])->name('admin.menus.destroy');
+        Route::post('/menus/reorder', [MenuAdminController::class, 'reorder'])->name('admin.menus.reorder');
     });
 });
 

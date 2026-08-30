@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Menu;
 use App\Modules\Cms\Models\Service;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -38,6 +39,7 @@ class HandleInertiaRequests extends Middleware
             'services' => fn () => Service::where('is_active', true)
                 ->orderBy('name')
                 ->get(['id', 'name', 'slug']),
+            'menus' => \Inertia\Inertia::always(fn () => Menu::forNavigation()),
             'flash' => [
                 'tracked' => fn () => $request->session()->get('tracked'),
                 'success' => fn () => $request->session()->get('success'),

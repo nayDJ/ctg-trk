@@ -22,36 +22,51 @@ import {
     PanelLeftClose,
     PanelLeftOpen,
     BarChart3,
+    GripVertical,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ToastProvider } from '@/components/ToastProvider';
 import { ConfirmDelete } from '@/components/ui/confirm-delete';
 
-const navItems = [
-    { label: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard },
-    { label: 'Statistik', href: '/admin/statistik', icon: BarChart3 },
-    { label: 'Pengaduan', href: '/admin/pengaduan', icon: Inbox },
-    { label: 'Kategori', href: '/admin/kategori', icon: Tag },
-    { label: 'Pesan Masuk', href: '/admin/pesan', icon: Mail },
-    { label: 'Permohonan Info', href: '/admin/permohonan-info', icon: FileSearch },
-    { label: 'Berita', href: '/admin/berita', icon: Newspaper },
-    { label: 'Pejabat', href: '/admin/pejabat', icon: Award },
-    { label: 'Slider Banner', href: '/admin/slider', icon: SlidersHorizontal },
-    { label: 'Kelurahan', href: '/admin/kelurahan', icon: MapPin },
-    { label: 'Dokumen PPID', href: '/admin/dokumen-ppid', icon: FileText },
-    { label: 'Agenda', href: '/admin/agenda', icon: CalendarDays },
-    { label: 'Galeri', href: '/admin/galeri', icon: Images },
-    { label: 'Layanan', href: '/admin/layanan', icon: HandHelping },
-    { label: 'Profil & Pengaturan', href: '/admin/profil-pengaturan', icon: Settings2 },
-    { label: 'Manajemen Users', href: '/admin/users', icon: Users },
-    { label: 'Audit Log', href: '/admin/audit-log', icon: ScrollText },
-];
+const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+    LayoutDashboard,
+    Inbox,
+    Tag,
+    Users,
+    ScrollText,
+    Menu,
+    Newspaper,
+    CalendarDays,
+    Images,
+    HandHelping,
+    Settings2,
+    Award,
+    SlidersHorizontal,
+    MapPin,
+    FileText,
+    Mail,
+    FileSearch,
+    BarChart3,
+    GripVertical,
+};
+
+interface MenuDB {
+    id: number;
+    label: string;
+    href: string;
+    icon: string | null;
+    sort_order: number;
+    is_active: boolean;
+    visibility: string[] | null;
+    children: MenuDB[];
+}
 
 // DS 27: admin = sidebar + topbar + content.
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
     const { url, props } = usePage();
     const user = (props.auth as { user?: { name?: string; role?: string } } | undefined)?.user;
+    const rawMenus = (props.menus as { admin: MenuDB[] } | undefined)?.admin ?? [];
     const [open, setOpen] = useState(false);
     const [collapsed, setCollapsed] = useState(() => {
         return localStorage.getItem('admin-sidebar-collapsed') === 'true';
@@ -64,26 +79,33 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         localStorage.setItem('admin-sidebar-collapsed', String(!collapsed));
     };
 
-    const visibleNav = user?.role === 'user'
-        ? navItems.filter((item) => !['/admin/pengaduan', '/admin/kategori', '/admin/pesan', '/admin/permohonan-info', '/admin/users', '/admin/statistik'].includes(item.href))
-        : user?.role === 'admin'
-          ? navItems.filter((item) => item.href !== '/admin/users')
-          : navItems;
+    const visibleNav = useMemo(() => {
+        const filterByRole = (items: MenuDB[]): MenuDB[] =>
+            items
+                .filter((item) => {
+                    if (!item.visibility) return true;
+                    return item.visibility.includes(user?.role ?? '');
+                })
+                .map((item) => ({ ...item, children: filterByRole(item.children ?? []) }));
+
+        return filterByRole(rawMenus);
+    }, [rawMenus, user?.role]);
 
     const Nav = ({ isCollapsed }: { isCollapsed: boolean }) => (
         <nav className="flex-1 space-y-1 overflow-x-hidden overflow-y-auto scrollbar-none px-3 py-2" aria-label="Navigasi admin">
             {visibleNav.map((item) => {
                 const active = url.startsWith(item.href);
+                const Icon = item.icon ? iconMap[item.icon] : null;
                 return (
                     <Link
-                        key={item.href}
+                        key={item.id}
                         href={item.href}
                         onClick={() => setOpen(false)}
                         className={`group relative flex items-center gap-3 rounded-md py-2.5 text-sm transition-all duration-300 ${
                             isCollapsed ? 'justify-center px-0' : 'px-3'
                         } ${active ? 'bg-primary-light font-medium text-primary' : 'text-text-secondary hover:bg-muted'}`}
                     >
-                        <item.icon className="size-[18px] shrink-0" aria-hidden />
+                        {Icon && <Icon className="size-[18px] shrink-0" aria-hidden />}
                         <span className={`whitespace-nowrap overflow-hidden transition-all duration-300 ${isCollapsed ? 'w-0 opacity-0' : 'w-auto opacity-100'}`}>
                             {item.label}
                         </span>

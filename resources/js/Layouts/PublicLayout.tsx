@@ -1,6 +1,6 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import { Menu, X, Search, ChevronDown, ChevronRight } from 'lucide-react';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
 import ReactDOM from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -29,6 +29,40 @@ interface NavItem {
     href: string;
     exact?: boolean;
     children?: NavChild[];
+}
+
+interface MenuDB {
+    id: number;
+    label: string;
+    href: string;
+    icon: string | null;
+    children: MenuDB[];
+}
+
+function dbToNavItems(rawMenus: MenuDB[], services: { name: string; slug: string }[]): NavItem[] {
+    const mapChild = (m: MenuDB): NavChild => ({ label: m.label, href: m.href, children: m.children?.map(mapChild) });
+
+    return rawMenus.map((m) => {
+        const item: NavItem = {
+            label: m.label,
+            href: m.href,
+            exact: m.href === '/',
+            children: m.children?.length ? m.children.map(mapChild) : undefined,
+        };
+
+        // Inject dynamic services into Layanan > Info Layanan
+        if (m.href === '/layanan' && item.children) {
+            const infoLayanan = item.children.find((c) => c.href === '/layanan');
+            if (infoLayanan) {
+                infoLayanan.children = [
+                    ...(infoLayanan.children ?? []),
+                    ...services.map((s) => ({ label: s.name, href: `/layanan/${s.slug}` })),
+                ];
+            }
+        }
+
+        return item;
+    });
 }
 
 // Helper component: Grandchild dropdown button
@@ -154,54 +188,9 @@ export default function PublicLayout({ children, hideNav = false }: { children: 
     const [query, setQuery] = useState('');
     const user = (props.auth as { user?: { id?: number } } | undefined)?.user;
     const services = ((props.services ?? []) as { id: number; name: string; slug: string }[]);
+    const rawMenus = ((props.menus as { public: MenuDB[] } | undefined)?.public ?? []);
 
-    const navItems: NavItem[] = [
-        { label: 'Beranda', href: '/', exact: true },
-        {
-            label: 'Profil',
-            href: '/profil',
-            children: [
-                { label: 'Tentang Kami', href: '/profil' },
-                { label: 'Visi & Misi', href: '/profil/visi-misi' },
-                { label: 'Struktur Organisasi', href: '/profil/struktur-organisasi' },
-                { label: 'Kelurahan', href: '/profil/kelurahan' },
-            ],
-        },
-        {
-            label: 'Layanan',
-            href: '/layanan',
-            children: [
-                {
-                    label: 'Info Layanan',
-                    href: '/layanan',
-                    children: [
-                        ...services.map((s) => ({ label: s.name, href: `/layanan/${s.slug}` })),
-                    ],
-                },
-                { label: 'Download Formulir', href: '/formulir' },
-            ],
-        },
-        {
-            label: 'Informasi',
-            href: '/informasi',
-            children: [
-                { label: 'Berita', href: '/informasi/berita' },
-                { label: 'Agenda', href: '/informasi/agenda' },
-                { label: 'Galeri', href: '/informasi/galeri' },
-            ],
-        },
-        {
-            label: 'PPID',
-            href: '/ppid',
-            children: [
-                { label: 'Profil PPID', href: '/ppid' },
-                { label: 'Dokumen Publik', href: '/ppid/dokumen' },
-                { label: 'Permohonan Info', href: '/permohonan-info' },
-            ],
-        },
-        { label: 'SP4N-LAPOR', href: '/sp4n' },
-        { label: 'Kontak Kami', href: '/kontak' },
-    ];
+    const navItems: NavItem[] = useMemo(() => dbToNavItems(rawMenus, services), [rawMenus, services]);
 
     const active = (item: NavItem) =>
         item.exact
@@ -256,7 +245,7 @@ export default function PublicLayout({ children, hideNav = false }: { children: 
                                         <NavigationMenuContent>
                                             <ul className="grid gap-2 w-max md:w-[400px] lg:w-[500px]">
                                                  {item.children.map((child) =>
-                                                      child.children ? (
+                                                       child.children?.length ? (
                                                            <li
                                                                 key={child.href}
                                                                 className="relative"
@@ -396,7 +385,7 @@ export default function PublicLayout({ children, hideNav = false }: { children: 
                                         {openSection === item.label && (
                                     <div className="ml-3 border-l border-border pl-3">
                                         {item.children.map((child) =>
-                                            child.children ? (
+                                            child.children?.length ? (
                                                 <div key={child.href}>
                                                     <button
                                                         type="button"

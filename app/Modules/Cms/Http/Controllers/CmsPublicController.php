@@ -47,7 +47,6 @@ class CmsPublicController
     {
         return Inertia::render('Informasi/AgendaIndex', [
             'agendas' => Agenda::where('is_published', true)
-                ->where('starts_at', '>=', now()->subDay())
                 ->orderBy('starts_at')
                 ->get(),
         ]);

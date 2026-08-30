@@ -14,6 +14,7 @@ import { Textarea } from '@/components/ui/textarea';
 interface Agenda {
     id: number;
     title: string;
+    image_path: string | null;
     description: string | null;
     location: string | null;
     starts_at: string;
@@ -31,12 +32,16 @@ export default function Agendas({ agendas }: { agendas: Agenda[] }) {
     const [open, setOpen] = useState(false);
     const [editing, setEditing] = useState<Agenda | null>(null);
     const [form, setForm] = useState({ title: '', description: '', location: '', starts_at: '', ends_at: '', is_published: true });
+    const [imageFile, setImageFile] = useState<File | null>(null);
+    const [imagePreview, setImagePreview] = useState<string | null>(null);
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [processing, setProcessing] = useState(false);
 
     const openCreate = () => {
         setEditing(null);
         setForm({ title: '', description: '', location: '', starts_at: '', ends_at: '', is_published: true });
+        setImageFile(null);
+        setImagePreview(null);
         setErrors({});
         setOpen(true);
     };
@@ -51,6 +56,8 @@ export default function Agendas({ agendas }: { agendas: Agenda[] }) {
             ends_at: a.ends_at ? toLocal(a.ends_at) : '',
             is_published: a.is_published,
         });
+        setImageFile(null);
+        setImagePreview(a.image_path ? `/storage/${a.image_path}` : null);
         setErrors({});
         setOpen(true);
     };
@@ -59,7 +66,17 @@ export default function Agendas({ agendas }: { agendas: Agenda[] }) {
         setProcessing(true);
         setErrors({});
         const url = editing ? `/admin/agenda/${editing.id}/update` : '/admin/agenda';
-        router.post(url, form, {
+        const formData = new FormData();
+        formData.append('title', form.title);
+        formData.append('description', form.description);
+        formData.append('location', form.location);
+        formData.append('starts_at', form.starts_at);
+        formData.append('ends_at', form.ends_at);
+        formData.append('is_published', form.is_published ? '1' : '0');
+        if (imageFile) {
+            formData.append('image', imageFile);
+        }
+        router.post(url, formData, {
             onError: (err) => setErrors(err),
             onSuccess: () => {
                 setOpen(false);
@@ -161,6 +178,27 @@ export default function Agendas({ agendas }: { agendas: Agenda[] }) {
                             <Label htmlFor="agenda-title" className="mb-1.5 block text-sm font-medium">Judul</Label>
                             <Input id="agenda-title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
                             {errors.title && <p className="mt-1 text-[13px] text-danger">{errors.title}</p>}
+                        </div>
+                        <div>
+                            <Label className="mb-1.5 block text-sm font-medium">Gambar (opsional, maks. 10MB)</Label>
+                            {imagePreview && (
+                                <img src={imagePreview} alt="Preview" className="mb-2 h-24 w-full rounded-[8px] border border-border object-cover" />
+                            )}
+                            <Input
+                                id="agenda-image"
+                                type="file"
+                                accept="image/jpeg,image/png,image/webp"
+                                onChange={(e) => {
+                                    const file = e.target.files?.[0] ?? null;
+                                    setImageFile(file);
+                                    if (file) {
+                                        setImagePreview(URL.createObjectURL(file));
+                                    } else {
+                                        setImagePreview(editing?.image_path ? `/storage/${editing.image_path}` : null);
+                                    }
+                                }}
+                            />
+                            {errors.image && <p className="mt-1 text-[13px] text-danger">{errors.image}</p>}
                         </div>
                         <div>
                             <Label htmlFor="agenda-desc" className="mb-1.5 block text-sm font-medium">Deskripsi (opsional)</Label>

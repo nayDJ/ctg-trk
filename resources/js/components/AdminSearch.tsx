@@ -16,7 +16,7 @@ export default function AdminSearch({ value, onChange, placeholder, className }:
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder={placeholder ?? 'Cari…'}
-                className="h-10 w-64 pl-9"
+                className="h-10 w-full max-w-64 pl-9"
             />
         </div>
     );

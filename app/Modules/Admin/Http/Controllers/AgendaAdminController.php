@@ -32,6 +32,7 @@ class AgendaAdminController
     {
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:150'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
             'description' => ['nullable', 'string'],
             'location' => ['nullable', 'string', 'max:150'],
             'starts_at' => ['required', 'date'],
@@ -39,8 +40,14 @@ class AgendaAdminController
             'is_published' => ['boolean'],
         ]);
 
+        $imagePath = null;
+        if ($request->hasFile('image')) {
+            $imagePath = $request->file('image')->store('agendas', 'public');
+        }
+
         $agenda = Agenda::create([
             ...$validated,
+            'image_path' => $imagePath,
             'is_published' => $request->boolean('is_published'),
             'created_by' => auth()->id(),
         ]);
@@ -60,6 +67,7 @@ class AgendaAdminController
 
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:150'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
             'description' => ['nullable', 'string'],
             'location' => ['nullable', 'string', 'max:150'],
             'starts_at' => ['required', 'date'],
@@ -67,8 +75,18 @@ class AgendaAdminController
             'is_published' => ['boolean'],
         ]);
 
+        $imagePath = $agenda->image_path;
+        if ($request->hasFile('image')) {
+            // Hapus gambar lama
+            if ($agenda->image_path) {
+                \Storage::disk('public')->delete($agenda->image_path);
+            }
+            $imagePath = $request->file('image')->store('agendas', 'public');
+        }
+
         $agenda->update([
             ...$validated,
+            'image_path' => $imagePath,
             'is_published' => $request->boolean('is_published'),
         ]);
 

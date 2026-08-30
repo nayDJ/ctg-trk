@@ -5,6 +5,7 @@ import PublicLayout from '@/Layouts/PublicLayout';
 interface AgendaItem {
     id: number;
     title: string;
+    image_path: string | null;
     description: string | null;
     location: string | null;
     starts_at: string;
@@ -33,7 +34,14 @@ export default function AgendaIndex({ agendas }: { agendas: AgendaItem[] }) {
                         {agendas.map((agenda) => (
                             <li key={agenda.id} className="rounded-[12px] border border-border bg-white p-6">
                                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                                    <div>
+                                    <div className="flex-1">
+                                        {agenda.image_path && (
+                                            <img
+                                                src={`/storage/${agenda.image_path}`}
+                                                alt={agenda.title}
+                                                className="mb-3 h-40 w-full rounded-lg object-cover sm:h-32 sm:w-48"
+                                            />
+                                        )}
                                         <h2 className="text-lg font-semibold">{agenda.title}</h2>
                                         {agenda.description ? <p className="mt-2 text-sm leading-relaxed text-text-secondary">{agenda.description}</p> : null}
                                         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[13px] text-text-muted">

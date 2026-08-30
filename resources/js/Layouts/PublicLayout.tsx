@@ -219,7 +219,7 @@ export default function PublicLayout({ children, hideNav = false }: { children: 
                 className="sticky top-0 z-50 w-full border-b border-border bg-surface shadow-sm"
             >
                 <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
-                    <Link href="/" className="flex items-center gap-2 font-h3 text-h3 font-bold text-primary" onClick={() => setOpen(false)}>
+                    <Link href="/?splash=1" className="flex items-center gap-2 font-h3 text-h3 font-bold text-primary" onClick={() => setOpen(false)}>
                         <img src="/storage/cms/logo-trk.png" alt="Logo Kecamatan Tarakan Tengah" className="h-9 w-auto" />
                         Tarakan Tengah
                     </Link>
@@ -362,8 +362,16 @@ export default function PublicLayout({ children, hideNav = false }: { children: 
                     </div>
                 </div>
 
+                <AnimatePresence>
                 {open && (
-                    <nav className="border-t border-border bg-surface md:hidden" aria-label="Navigasi mobile">
+                    <motion.nav
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: 'easeInOut' }}
+                        className="overflow-hidden border-t border-border bg-surface md:hidden"
+                        aria-label="Navigasi mobile"
+                    >
                         <div className="mx-auto flex max-w-[1200px] flex-col gap-1 px-6 py-3">
                             {navItems.map((item) =>
                                 item.children ? (
@@ -463,8 +471,9 @@ export default function PublicLayout({ children, hideNav = false }: { children: 
                                 )
                             )}
                         </div>
-                    </nav>
+                    </motion.nav>
                 )}
+                </AnimatePresence>
             </motion.header>
             )}
             </AnimatePresence>
@@ -478,7 +487,7 @@ export default function PublicLayout({ children, hideNav = false }: { children: 
                     exit={{ opacity: 0, y: -12, scale: 0.98 }}
                     transition={{ duration: 0.25, ease: 'easeInOut' }}
                 >
-                    <BackNav />
+                    {!hideNav && <BackNav />}
                     {children}
                 </motion.main>
             </AnimatePresence>

@@ -26,7 +26,6 @@ import PublicLayout from '@/Layouts/PublicLayout';
 import ImageAccordion from '@/components/ImageAccordion';
 import MasonryGrid from '@/components/ui/masonry-grid';
 import InfiniteGrid from '@/components/ui/infinite-grid';
-import { Button } from '@/components/ui/button';
 
 interface Stats {
     jumlah_warga: string;
@@ -161,7 +160,12 @@ export default function Home({
     const tentangParagraphs = profile.tentang.split('\n\n').filter(Boolean);
     const misiItems = profile.misi.split('\n').filter(Boolean);
     const [slide, setSlide] = useState(0);
-    const [showSplash, setShowSplash] = useState(true);
+    const [showSplash, setShowSplash] = useState(() => {
+        if (typeof window !== 'undefined') {
+            return new URLSearchParams(window.location.search).get('splash') === '1';
+        }
+        return false;
+    });
     const heroRef = useRef(null);
     const { scrollYProgress } = useScroll({
         target: heroRef,
@@ -181,6 +185,15 @@ export default function Home({
         return () => clearInterval(timer);
     }, [sliders.length]);
 
+    useEffect(() => {
+        if (!showSplash) return;
+        const timer = setTimeout(() => {
+            setShowSplash(false);
+            window.history.replaceState({}, '', '/');
+        }, 2600);
+        return () => clearTimeout(timer);
+    }, [showSplash]);
+
     const activeSlider = sliders.length > 0 ? sliders[slide % sliders.length] : null;
 
     const liveItems = [
@@ -194,14 +207,14 @@ export default function Home({
             <div className="flex items-center justify-between gap-2 border-b border-border px-5 py-3">
                 <span className="text-[13px] font-bold tracking-wide text-text-secondary">Data Statistik Kecamatan Tarakan Tengah</span>
             </div>
-            <div className="grid grid-cols-3 gap-px bg-border">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-border">
                 {liveItems.map((it) => (
                     <div key={it.label} className="flex items-center gap-3 bg-surface px-5 py-4">
                         <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-light text-primary">
                             <it.icon className="size-5" aria-hidden />
                         </span>
                         <div className="leading-tight">
-                            <span className="block text-2xl font-bold text-on-surface">
+                            <span className="block text-xl sm:text-2xl font-bold text-on-surface">
                                 <AnimatedCounter target={it.value} />
                             </span>
                             <span className="block text-[13px] text-text-secondary">{it.label}</span>
@@ -222,30 +235,37 @@ export default function Home({
                         key="splash"
                         id="splash"
                         className="relative flex h-screen w-full items-center justify-center overflow-hidden"
-                        exit={{ opacity: 0, x: -100 }}
+                        exit={{ opacity: 0, y: -60 }}
                         transition={{ duration: 0.4, ease: 'easeInOut' }}
                     >
                         <div className="absolute inset-0 z-0">
                             <InfiniteGrid />
                         </div>
                         <div className="relative z-10 flex flex-col items-center text-center px-6">
-                            <img
+                            <motion.img
                                 src="/storage/cms/logo-trk.png"
                                 alt="Logo Kota Tarakan"
                                 className="mb-6 h-24 w-24 object-contain"
+                                initial={{ opacity: 0, scale: 0.8 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                transition={{ duration: 0.5, ease: 'easeOut' }}
                             />
-                            <h1 className="mb-4 text-4xl font-bold text-primary">
-                                Kecamatan Tarakan Tengah
-                            </h1>
-                            <p className="mb-8 max-w-md text-lg text-on-surface-variant">
-                                Melayani dengan Hati, untuk Tarakan yang Lebih Baik.
-                            </p>
-                            <Button
-                                onClick={() => setShowSplash(false)}
-                                className="group h-12 px-8 text-lg transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/20 active:scale-95 animate-[gentle-pulse_2s_ease-in-out_1]"
+                            <motion.h1
+                                className="mb-4 text-4xl font-bold text-primary"
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.4, duration: 0.4, ease: 'easeOut' }}
                             >
-                                Mulai <ArrowRight className="ml-2 size-5 transition-transform duration-300 group-hover:translate-x-1" />
-                            </Button>
+                                Kecamatan Tarakan Tengah
+                            </motion.h1>
+                            <motion.p
+                                className="max-w-md text-lg text-on-surface-variant"
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.6, duration: 0.4, ease: 'easeOut' }}
+                            >
+                                Melayani dengan Hati, untuk Tarakan yang Lebih Baik.
+                            </motion.p>
                         </div>
                     </motion.section>
                 ) : (

@@ -57,38 +57,36 @@ class StatisticsController
     private function getRange(string $period): array
     {
         $now = Carbon::now();
-        $labels = match ($period) {
+        return match ($period) {
             'daily' => [
-                'current' => $now->copy()->subDay()->startOfDay(),
-                'previous' => $now->copy()->subDays(2)->startOfDay(),
+                'current'     => $now->copy()->startOfDay(),
+                'currentEnd'  => $now->copy()->endOfDay(),
+                'previous'    => $now->copy()->subDay()->startOfDay(),
                 'previousEnd' => $now->copy()->subDay()->endOfDay(),
-                'currentEnd' => $now->copy()->endOfDay(),
-                'trend' => $now->copy()->subDays(23)->startOfDay(),
+                'trend'       => $now->copy()->subDays(23)->startOfDay(),
             ],
             'weekly' => [
-                'current' => $now->copy()->subWeek()->startOfWeek(),
-                'previous' => $now->copy()->subWeeks(2)->startOfWeek(),
+                'current'     => $now->copy()->startOfWeek(),
+                'currentEnd'  => $now->copy()->endOfWeek(),
+                'previous'    => $now->copy()->subWeek()->startOfWeek(),
                 'previousEnd' => $now->copy()->subWeek()->endOfWeek(),
-                'currentEnd' => $now->copy()->endOfWeek(),
-                'trend' => $now->copy()->subWeeks(11)->startOfWeek(),
+                'trend'       => $now->copy()->subWeeks(11)->startOfWeek(),
             ],
             'yearly' => [
-                'current' => $now->copy()->subYear()->startOfYear(),
-                'previous' => $now->copy()->subYears(2)->startOfYear(),
+                'current'     => $now->copy()->startOfYear(),
+                'currentEnd'  => $now->copy()->endOfYear(),
+                'previous'    => $now->copy()->subYear()->startOfYear(),
                 'previousEnd' => $now->copy()->subYear()->endOfYear(),
-                'currentEnd' => $now->copy()->endOfYear(),
-                'trend' => $now->copy()->subYears(4)->startOfYear(),
+                'trend'       => $now->copy()->subYears(4)->startOfYear(),
             ],
             default => [
-                'current' => $now->copy()->subMonth()->startOfMonth(),
-                'previous' => $now->copy()->subMonths(2)->startOfMonth(),
+                'current'     => $now->copy()->startOfMonth(),
+                'currentEnd'  => $now->copy()->endOfMonth(),
+                'previous'    => $now->copy()->subMonth()->startOfMonth(),
                 'previousEnd' => $now->copy()->subMonth()->endOfMonth(),
-                'currentEnd' => $now->copy()->endOfMonth(),
-                'trend' => $now->copy()->subMonths(11)->startOfMonth(),
+                'trend'       => $now->copy()->subMonths(11)->startOfMonth(),
             ],
         };
-
-        return $labels;
     }
 
     private function changePercent(int $current, int $previous): float

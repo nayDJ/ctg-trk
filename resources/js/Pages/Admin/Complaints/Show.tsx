@@ -1,5 +1,5 @@
-import { Head, Link, router } from '@inertiajs/react';
-import { ArrowLeft, CheckCircle2, ClipboardCheck, FileUp, Hammer, XCircle } from 'lucide-react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
+import { ArrowLeft, CheckCircle2, ClipboardCheck, FileUp, Hammer, MessageSquare, XCircle } from 'lucide-react';
 import { useState } from 'react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import StatusBadge from '@/components/StatusBadge';
@@ -48,6 +48,9 @@ interface Props {
 
 // DS 30: header (tiket + status + aksi), sections pelapor/pengaduan/bukti/timeline/respons/bukti tindak lanjut.
 export default function ComplaintShow({ complaint: c }: Props) {
+    const { props } = usePage();
+    const user = (props.auth as { user?: { role?: string } } | undefined)?.user;
+    const canNotify = user?.role === 'super_admin' || user?.role === 'admin';
     const [statusNote, setStatusNote] = useState('');
     const [statusErrors, setStatusErrors] = useState<Record<string, string>>({});
     const [pendingStatus, setPendingStatus] = useState<string | null>(null);
@@ -125,6 +128,16 @@ export default function ComplaintShow({ complaint: c }: Props) {
                         <a.icon className="mr-1.5 size-4" aria-hidden /> {a.label}
                     </Button>
                 ))}
+                {canNotify && c.phone && (
+                    <a
+                        href={`https://wa.me/${c.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Halo, Terima kasih sudah melaporkan pengaduan\n\nBerikut Nomor Tiket Dan Kode Tracking Anda :\nNomor Tiket   : ${c.ticket}\nKode Tracking : ${c.tracking_code}\n\nSilahkan cek Status Laporan anda secara berkala\nCek status : ${window.location.origin}/pengaduan/cek`)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-10 items-center rounded-lg bg-[#25D366] px-4 text-sm font-semibold text-white hover:brightness-95"
+                    >
+                        <MessageSquare className="mr-1.5 size-4" aria-hidden /> Kirim via WhatsApp
+                    </a>
+                )}
             </div>
 
             {pendingStatus && (

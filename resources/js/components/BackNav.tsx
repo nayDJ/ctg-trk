@@ -76,7 +76,7 @@ export default function BackNav() {
         sessionStorage.setItem('ctg.prev', window.location.pathname);
     }, [url]);
 
-    if (url === '/') return null;
+    if (url.split('?')[0] === '/') return null;
 
     const goBack = () => {
         if (prev.current) {

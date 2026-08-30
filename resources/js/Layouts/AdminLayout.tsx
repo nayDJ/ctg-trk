@@ -24,7 +24,7 @@ import {
     BarChart3,
     GripVertical,
 } from 'lucide-react';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ToastProvider } from '@/components/ToastProvider';
 import { ConfirmDelete } from '@/components/ui/confirm-delete';
@@ -62,6 +62,24 @@ interface MenuDB {
     children: MenuDB[];
 }
 
+function TypingText({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) {
+    return (
+        <span className={className}>
+            {text.split('').map((char, i) => (
+                <motion.span
+                    key={`${text}-${i}`}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: delay + i * 0.04, duration: 0.1 }}
+                    className="inline-block"
+                >
+                    {char === ' ' ? '\u00A0' : char}
+                </motion.span>
+            ))}
+        </span>
+    );
+}
+
 // DS 27: admin = sidebar + topbar + content.
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
     const { url, props } = usePage();
@@ -71,6 +89,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     const [collapsed, setCollapsed] = useState(() => {
         return localStorage.getItem('admin-sidebar-collapsed') === 'true';
     });
+    const [isMobile, setIsMobile] = useState(() =>
+        typeof window !== 'undefined' ? window.innerWidth < 1024 : false
+    );
+
+    useEffect(() => {
+        const check = () => setIsMobile(window.innerWidth < 1024);
+        window.addEventListener('resize', check);
+        return () => window.removeEventListener('resize', check);
+    }, []);
 
     const logout = () => router.post('/logout');
 
@@ -140,8 +167,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                                 transition={{ duration: 0.2 }}
                                 className="overflow-hidden leading-tight"
                             >
-                                <p className="text-sm font-semibold whitespace-nowrap">Tarakan Tengah</p>
-                                <p className="text-[12px] text-text-muted whitespace-nowrap">Admin Panel</p>
+                                <TypingText text="Tarakan Tengah" className="text-sm font-semibold whitespace-nowrap block" delay={0.1} />
+                                <TypingText text="Admin Panel" className="text-[12px] text-text-muted whitespace-nowrap block" delay={0.1} />
                             </motion.div>
                         )}
                     </AnimatePresence>
@@ -166,9 +193,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
             {/* Content Area */}
             <motion.div
-                animate={{ paddingLeft: collapsed ? 72 : 256 }}
+                animate={{ paddingLeft: isMobile ? 0 : (collapsed ? 72 : 256) }}
                 transition={{ duration: 0.3, ease: 'easeInOut' }}
-                className="lg:pl-0"
             >
                 <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-border bg-white px-4 lg:px-8">
                     <div className="flex items-center gap-3">
@@ -184,7 +210,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                         <span className="flex size-8 items-center justify-center rounded-full bg-primary text-[13px] font-semibold text-white">
                             {(user?.name ?? 'A').charAt(0).toUpperCase()}
                         </span>
-                        <span className="text-sm font-medium">{user?.name}</span>
+                        <span className="text-sm font-medium truncate max-w-[120px] hidden sm:block">{user?.name}</span>
                     </div>
                 </header>
 

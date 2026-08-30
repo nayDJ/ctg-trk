@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Agenda extends Model
 {
     protected $fillable = [
-        'title', 'description', 'location', 'starts_at', 'ends_at',
+        'title', 'image_path', 'description', 'location', 'starts_at', 'ends_at',
         'is_published', 'created_by',
     ];
 
@@ -21,5 +21,10 @@ class Agenda extends Model
     public function author(): BelongsTo
     {
         return $this->belongsTo(\App\Models\User::class, 'created_by');
+    }
+
+    public function imageUrl(): ?string
+    {
+        return $this->image_path ? asset('storage/' . $this->image_path) : null;
     }
 }
